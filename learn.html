@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn — Hacker's Knowledge Base</title>
+  <link rel="stylesheet" href="learn.css">
+</head>
+<body>
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div id="sidebar-overlay" class="sidebar-overlay" data-action="close-sidebar"></div>
+
+  <!-- MOBILE TOP BAR -->
+  <header class="mobile-topbar">
+    <button id="hamburger-btn" class="hamburger-btn" type="button" data-action="toggle-sidebar" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidebar">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <h1 class="mobile-topbar__title">Learn</h1>
+  </header>
+
+  <div class="app-layout" id="app-layout">
+
+    <!-- ====== SIDEBAR ====== -->
+    <aside id="sidebar" class="sidebar" data-state="closed">
+
+      <div class="sidebar__header">
+        <h2 class="sidebar__logo"><span class="sidebar__logo-icon">🧠</span> Learn</h2>
+        <button class="sidebar__close-btn" type="button" data-action="close-sidebar" aria-label="Close menu">&times;</button>
+      </div>
+
+      <!-- Progress Tracker -->
+      <div class="progress-tracker" id="progress-tracker">
+        <div class="progress-tracker__stats">
+          <span class="progress-tracker__day" id="progress-day">
+            Day <strong id="current-day-number" data-value="1">1</strong> / 60
+          </span>
+          <span class="progress-tracker__streak" id="progress-streak">
+            🔥 <strong id="streak-count" data-value="0">0</strong> streak
+          </span>
+        </div>
+        <div class="progress-tracker__bar-container" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="60">
+          <div class="progress-tracker__bar-fill" id="progress-bar-fill" style="width:1.7%"></div>
+        </div>
+        <span class="progress-tracker__percentage" id="progress-percentage">1.7%</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar__nav">
+        <ul class="sidebar__nav-list" id="sidebar-nav-list">
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link sidebar__nav-link--active" type="button" data-section="all-notes" data-nav="section-link" aria-current="true">
+              <span class="sidebar__nav-icon">📋</span>
+              <span class="sidebar__nav-text">All Notes</span>
+              <span class="sidebar__nav-count" id="count-all-notes">0</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="daily-log" data-nav="section-link">
+              <span class="sidebar__nav-icon">📅</span>
+              <span class="sidebar__nav-text">Daily Log</span>
+              <span class="sidebar__nav-count" id="count-daily-log">0</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="methodology-docs" data-nav="section-link">
+              <span class="sidebar__nav-icon">📐</span>
+              <span class="sidebar__nav-text">Methodology Docs</span>
+              <span class="sidebar__nav-count" id="count-methodology">0</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="weaknesses-strengths" data-nav="section-link">
+              <span class="sidebar__nav-icon">⚖️</span>
+              <span class="sidebar__nav-text">Weaknesses &amp; Strengths</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="curiosity-parking-lot" data-nav="section-link">
+              <span class="sidebar__nav-icon">💡</span>
+              <span class="sidebar__nav-text">Curiosity Parking Lot</span>
+              <span class="sidebar__nav-count" id="count-parking-lot">0</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-divider" role="separator"></li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="search" data-nav="section-link">
+              <span class="sidebar__nav-icon">🔍</span>
+              <span class="sidebar__nav-text">Search</span>
+            </button>
+          </li>
+          <li class="sidebar__nav-item">
+            <button class="sidebar__nav-link" type="button" data-section="export" data-nav="section-link">
+              <span class="sidebar__nav-icon">📤</span>
+              <span class="sidebar__nav-text">Export</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <footer class="sidebar__footer">
+        <p class="sidebar__footer-text">Ctrl+/ for shortcuts</p>
+      </footer>
+    </aside>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="main-content" id="main-content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item">
+            <a href="#" class="breadcrumb__link" data-breadcrumb="home">Home</a>
+          </li>
+          <li class="breadcrumb__separator">/</li>
+          <li class="breadcrumb__item breadcrumb__item--current">
+            <span class="breadcrumb__current" id="breadcrumb-current" data-breadcrumb="current">All Notes</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- ══ SECTION: ALL NOTES ══ -->
+      <section class="content-section" id="section-all-notes" data-section-panel="all-notes" hidden>
+        <h2 class="content-section__heading">All Notes</h2>
+        <div class="toolbar" id="toolbar-all-notes">
+          <div class="toolbar__left">
+            <button class="toolbar__btn toolbar__btn--primary" type="button" data-action="create-note">＋ New Note</button>
+          </div>
+          <div class="toolbar__right">
+            <div class="toolbar__sort">
+              <label for="sort-select" class="toolbar__label">Sort:</label>
+              <select id="sort-select" class="toolbar__select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="alpha-asc">A → Z</option>
+                <option value="alpha-desc">Z → A</option>
+                <option value="last-modified">Last Modified</option>
+              </select>
+            </div>
+            <div class="toolbar__filter">
+              <label for="filter-tags" class="toolbar__label">Tag:</label>
+              <select id="filter-tags" class="toolbar__select">
+                <option value="all">All Tags</option>
+              </select>
+            </div>
+            <div class="toolbar__view-toggle">
+              <button class="toolbar__view-btn toolbar__view-btn--active" type="button" data-action="view-toggle" data-view="grid" aria-pressed="true" aria-label="Grid">▦</button>
+              <button class="toolbar__view-btn" type="button" data-action="view-toggle" data-view="list" aria-pressed="false" aria-label="List">☰</button>
+            </div>
+          </div>
+        </div>
+        <div class="notes-container notes-container--grid" id="notes-container" data-view="grid"></div>
+      </section>
+
+      <!-- ══ SECTION: NOTE EDITOR ══ -->
+      <section class="content-section" id="section-note-editor" data-section-panel="note-editor" hidden>
+        <h2 class="content-section__heading" id="note-editor-heading">Edit Note</h2>
+        <form class="note-editor" id="note-editor-form" autocomplete="off">
+          <input type="hidden" id="note-id" value="">
+
+          <div class="note-editor__field">
+            <label for="note-title" class="note-editor__label">Title</label>
+            <input type="text" id="note-title" class="note-editor__title-input" placeholder="Investigation title…" required maxlength="200">
+          </div>
+
+          <div class="note-editor__field">
+            <label for="note-tags" class="note-editor__label">Tags <small>(comma separated)</small></label>
+            <input type="text" id="note-tags" class="note-editor__tags-input" placeholder="http, recon, xss, privilege-escalation">
+          </div>
+
+          <div class="note-editor__field">
+            <label for="note-category" class="note-editor__label">Category</label>
+            <select id="note-category" class="note-editor__category-select">
+              <option value="my-notes">My Notes</option>
+              <option value="methodology">Methodology</option>
+              <option value="daily-log">Daily Log</option>
+              <option value="parking-lot">Parking Lot</option>
+            </select>
+          </div>
+
+          <!-- Formatting Toolbar -->
+          <div class="formatting-toolbar" id="formatting-toolbar" role="toolbar" aria-label="Formatting">
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+              <button type="button" class="formatting-toolbar__btn" data-command="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+              <button type="button" class="formatting-toolbar__btn" data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+            </div>
+            <span class="formatting-toolbar__divider"></span>
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="heading" data-level="1" title="H1 (Shift+!)">H1</button>
+              <button type="button" class="formatting-toolbar__btn" data-command="heading" data-level="2" title="H2 (Shift+@)">H2</button>
+              <button type="button" class="formatting-toolbar__btn" data-command="heading" data-level="3" title="H3 (Shift+#)">H3</button>
+            </div>
+            <span class="formatting-toolbar__divider"></span>
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="insertUnorderedList" title="Bullet list">• List</button>
+              <button type="button" class="formatting-toolbar__btn" data-command="insertOrderedList" title="Numbered list">1. List</button>
+            </div>
+            <span class="formatting-toolbar__divider"></span>
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="codeBlock" title="Code block">&lt;/&gt;</button>
+              <button type="button" class="formatting-toolbar__btn" data-command="insertHorizontalRule" title="Horizontal line">─</button>
+            </div>
+            <span class="formatting-toolbar__divider"></span>
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="highlight" data-color="yellow" title="Highlight yellow"><span class="highlight-swatch highlight-swatch--yellow"></span></button>
+              <button type="button" class="formatting-toolbar__btn" data-command="highlight" data-color="green" title="Highlight green"><span class="highlight-swatch highlight-swatch--green"></span></button>
+              <button type="button" class="formatting-toolbar__btn" data-command="highlight" data-color="blue" title="Highlight blue"><span class="highlight-swatch highlight-swatch--blue"></span></button>
+              <button type="button" class="formatting-toolbar__btn" data-command="highlight" data-color="pink" title="Highlight pink"><span class="highlight-swatch highlight-swatch--pink"></span></button>
+            </div>
+            <span class="formatting-toolbar__divider"></span>
+            <div class="formatting-toolbar__group">
+              <button type="button" class="formatting-toolbar__btn" data-command="linkToNote" title="Link to note">🔗 Link</button>
+            </div>
+          </div>
+
+          <!-- Writing Area -->
+          <div class="note-editor__field">
+            <div class="note-editor__writing-area" id="note-body" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Start your investigation notes here…" spellcheck="true"></div>
+          </div>
+
+          <div class="note-editor__meta" id="note-editor-meta">
+            <span class="note-editor__meta-item" id="note-word-count">0 words</span>
+            <span class="note-editor__meta-item" id="note-last-saved">Not saved</span>
+          </div>
+
+          <div class="note-editor__actions">
+            <button type="button" class="note-editor__btn note-editor__btn--save" id="btn-save-note">💾 Save</button>
+            <button type="button" class="note-editor__btn note-editor__btn--delete" id="btn-delete-note">🗑️ Delete</button>
+            <button type="button" class="note-editor__btn note-editor__btn--cancel" id="btn-cancel-edit">← Back</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ══ SECTION: DAILY LOG ══ -->
+      <section class="content-section" id="section-daily-log" data-section-panel="daily-log" hidden>
+        <h2 class="content-section__heading">Daily Log</h2>
+        <div class="toolbar" id="toolbar-daily-log">
+          <div class="toolbar__left">
+            <button class="toolbar__btn toolbar__btn--primary" type="button" data-action="create-daily-log">＋ New Log Entry</button>
+          </div>
+          <div class="toolbar__right">
+            <div class="toolbar__sort">
+              <label for="sort-daily-log" class="toolbar__label">Sort:</label>
+              <select id="sort-daily-log" class="toolbar__select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="notes-container notes-container--list" id="daily-log-container" data-view="list"></div>
+      </section>
+
+      <!-- ══ SECTION: DAILY LOG EDITOR (JS rebuilds inner content) ══ -->
+      <section class="content-section" id="section-daily-log-editor" data-section-panel="daily-log-editor" hidden>
+        <h2 class="content-section__heading">Daily Log Entry</h2>
+        <form class="daily-log-editor" id="daily-log-editor-form" autocomplete="off">
+          <!-- JS dynamically rebuilds this entire form -->
+        </form>
+      </section>
+
+      <!-- ══ SECTION: METHODOLOGY DOCS ══ -->
+      <section class="content-section" id="section-methodology-docs" data-section-panel="methodology-docs" hidden>
+        <h2 class="content-section__heading">Methodology Docs</h2>
+        <div class="toolbar" id="toolbar-methodology">
+          <div class="toolbar__left">
+            <button class="toolbar__btn toolbar__btn--primary" type="button" data-action="create-methodology-note">＋ New Methodology Note</button>
+          </div>
+          <div class="toolbar__right">
+            <div class="toolbar__view-toggle">
+              <button class="toolbar__view-btn toolbar__view-btn--active" type="button" data-action="view-toggle-methodology" data-view="grid" aria-pressed="true">▦</button>
+              <button class="toolbar__view-btn" type="button" data-action="view-toggle-methodology" data-view="list" aria-pressed="false">☰</button>
+            </div>
+          </div>
+        </div>
+        <div class="notes-container notes-container--grid" id="methodology-container" data-view="grid"></div>
+      </section>
+
+      <!-- ══ SECTION: WEAKNESSES & STRENGTHS ══ -->
+      <section class="content-section" id="section-weaknesses-strengths" data-section-panel="weaknesses-strengths" hidden>
+        <h2 class="content-section__heading">Weaknesses &amp; Strengths</h2>
+        <div class="ws-layout" id="ws-layout">
+
+          <!-- Weaknesses Column -->
+          <div class="ws-column ws-column--weaknesses">
+            <header class="ws-column__header">
+              <h3 class="ws-column__title"><span class="ws-column__icon">🔴</span> My Weaknesses</h3>
+              <button type="button" class="ws-column__add-btn" data-action="add-weakness">＋ Add</button>
+            </header>
+            <div class="ws-column__input-row" id="weakness-input-row" hidden>
+              <input type="text" class="ws-column__text-input" id="weakness-input" placeholder="Describe a weakness…" maxlength="300">
+              <button type="button" class="ws-column__confirm-btn" data-action="confirm-add-weakness">✓</button>
+              <button type="button" class="ws-column__cancel-input-btn" data-action="cancel-add-weakness">✕</button>
+            </div>
+            <ul class="ws-column__list" id="weaknesses-list">
+              <li class="ws-column__empty">No weaknesses listed yet.</li>
+            </ul>
+          </div>
+
+          <!-- Strengths Column -->
+          <div class="ws-column ws-column--strengths">
+            <header class="ws-column__header">
+              <h3 class="ws-column__title"><span class="ws-column__icon">🟢</span> My Strengths</h3>
+              <button type="button" class="ws-column__add-btn" data-action="add-strength">＋ Add</button>
+            </header>
+            <div class="ws-column__input-row" id="strength-input-row" hidden>
+              <input type="text" class="ws-column__text-input" id="strength-input" placeholder="Describe a strength…" maxlength="300">
+              <button type="button" class="ws-column__confirm-btn" data-action="confirm-add-strength">✓</button>
+              <button type="button" class="ws-column__cancel-input-btn" data-action="cancel-add-strength">✕</button>
+            </div>
+            <ul class="ws-column__list" id="strengths-list">
+              <li class="ws-column__empty">No strengths listed yet.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ SECTION: CURIOSITY PARKING LOT ══ -->
+      <section class="content-section" id="section-curiosity-parking-lot" data-section-panel="curiosity-parking-lot" hidden>
+        <h2 class="content-section__heading">Curiosity Parking Lot</h2>
+        <div class="toolbar" id="toolbar-parking-lot">
+          <div class="toolbar__left">
+            <button class="toolbar__btn toolbar__btn--primary" type="button" data-action="create-parking-lot-note">＋ Park an Idea</button>
+          </div>
+          <div class="toolbar__right">
+            <div class="toolbar__view-toggle">
+              <button class="toolbar__view-btn toolbar__view-btn--active" type="button" data-action="view-toggle-parking" data-view="grid" aria-pressed="true">▦</button>
+              <button class="toolbar__view-btn" type="button" data-action="view-toggle-parking" data-view="list" aria-pressed="false">☰</button>
+            </div>
+          </div>
+        </div>
+        <div class="notes-container notes-container--grid" id="parking-lot-container" data-view="grid"></div>
+      </section>
+
+      <!-- ══ SECTION: SEARCH ══ -->
+      <section class="content-section" id="section-search" data-section-panel="search" hidden>
+        <h2 class="content-section__heading">Search</h2>
+        <div class="search-area">
+          <div class="search-area__input-wrapper">
+            <input type="search" id="search-input" class="search-area__input" placeholder="Search by title, content, or tags…" autocomplete="off">
+            <button type="button" class="search-area__clear-btn" id="search-clear-btn" aria-label="Clear" hidden>✕</button>
+          </div>
+          <p class="search-area__hint" id="search-hint">Type at least 2 characters to search.</p>
+          <p class="search-area__result-count" id="search-result-count" hidden>
+            <span id="search-count-number">0</span> results found
+          </p>
+        </div>
+        <div class="notes-container notes-container--list" id="search-results-container" data-view="list"></div>
+      </section>
+
+      <!-- ══ SECTION: EXPORT ══ -->
+      <section class="content-section" id="section-export" data-section-panel="export" hidden>
+        <h2 class="content-section__heading">Export</h2>
+        <div class="export-area">
+          <p class="export-area__description">Download your knowledge base. All data is stored locally — export regularly for backups.</p>
+          <div class="export-area__options">
+
+            <article class="export-card">
+              <div class="export-card__icon">📦</div>
+              <h3 class="export-card__title">Export All as JSON</h3>
+              <p class="export-card__desc">Full data backup including all notes, logs, and settings.</p>
+              <button type="button" class="export-card__btn" data-action="export-json-all">Download JSON</button>
+            </article>
+
+            <article class="export-card">
+              <div class="export-card__icon">📄</div>
+              <h3 class="export-card__title">Export All as Markdown</h3>
+              <p class="export-card__desc">All notes as a single <code>.md</code> file.</p>
+              <button type="button" class="export-card__btn" data-action="export-markdown-all">Download .md</button>
+            </article>
+
+            <article class="export-card">
+              <div class="export-card__icon">📝</div>
+              <h3 class="export-card__title">Export Individual Note</h3>
+              <p class="export-card__desc">Pick a specific note to download.</p>
+              <div class="export-card__individual-controls">
+                <label for="export-note-select" class="export-card__label">Select note:</label>
+                <select id="export-note-select" class="export-card__select">
+                  <option value="">— Choose —</option>
+                </select>
+                <div class="export-card__btn-group">
+                  <button type="button" class="export-card__btn export-card__btn--secondary" data-action="export-individual-json" disabled>JSON</button>
+                  <button type="button" class="export-card__btn export-card__btn--secondary" data-action="export-individual-markdown" disabled>Markdown</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="export-area__import">
+            <h3 class="export-area__import-title">Import Data</h3>
+            <p class="export-area__import-desc">Restore from a JSON backup file.</p>
+            <label for="import-file" class="export-area__import-label">
+              <span class="export-area__import-btn">📥 Choose JSON File</span>
+              <input type="file" id="import-file" class="export-area__import-input" accept=".json">
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ====== CONFIRMATION MODAL ====== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="modal" id="modal-dialog">
+      <header class="modal__header">
+        <h3 class="modal__title" id="modal-title">Confirm</h3>
+        <button type="button" class="modal__close-btn" data-action="modal-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="modal__body">
+        <p class="modal__message" id="modal-message">Are you sure?</p>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="modal__btn modal__btn--cancel" id="modal-cancel-btn" data-action="modal-cancel">Cancel</button>
+        <button type="button" class="modal__btn modal__btn--confirm" id="modal-confirm-btn" data-action="modal-confirm">Confirm</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ====== LINK-TO-NOTE MODAL ====== -->
+  <div class="modal-overlay" id="link-note-modal-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="modal" id="link-note-modal-dialog">
+      <header class="modal__header">
+        <h3 class="modal__title">🔗 Link to Note</h3>
+        <button type="button" class="modal__close-btn" data-action="link-note-modal-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="modal__body">
+        <label for="link-note-search" class="modal__label">Search notes:</label>
+        <input type="search" id="link-note-search" class="modal__search-input" placeholder="Type note title…" autocomplete="off">
+        <ul class="modal__note-list" id="link-note-list"></ul>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="modal__btn modal__btn--cancel" data-action="link-note-modal-close">Cancel</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ====== TOAST CONTAINER ====== -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="learn.js"></script>
+</body>
+</html>
